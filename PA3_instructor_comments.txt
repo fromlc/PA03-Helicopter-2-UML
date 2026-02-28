@@ -1,0 +1,58 @@
+1) Helicopter's ascend(), descend(), and forward() functions
+need a parameter to indicate how much to go up or down.
+
+The Helicopter is responsible for offering movement behavior,
+but the app code is responsible for creating behavior.
+The app code does this by passing parameters to the class
+manipulator functions.
+
+Here the app code needs to specify how far to go up, down, or
+forward, like this: 
+	helo.ascend(howManyFeet);
+	helo.descend(howManyFeet);
+	helo.forward(howManyFeet);
+	
+2) Please avoid using "cmd" as a prefix for class member functions.
+This is misleading because this naming is used for command handler
+functions in app code.
+
+3) You should not write the class relationship on UML diagrams.
+UML uses class boxes and lines with specific symbols to convey the 
+nature of class relationships. Here the line between the class boxes
+with the solid diamond touching the Helicopter class box indicates
+the relationship is Composition, and that Helicopter composes
+Speedometer.
+
+4) UML diagrams are used to create, analyze, and develop OO designs.
+These diagrams are intended to be independent of the programming
+language used for implementing the design.
+
+C and C++ have a void type but you should not indicate a void type
+in a UML diagram. Instead, you just omit the function return type to
+indicate there is no return value.
+
+You also don't need to indicate a function is const, as this is 
+a C++ feature.
+
+5) Carefully consider which member variables your class actually 
+needs. For instance, Helicopter does not need both member variables
+position and distance. Distance flown always starts as 0, so Helicopter
+only needs the distance member variable.
+
+This may seem like a small point, but it's not. Your class designs
+determine whether the app code is easy or complicated to write.
+In a bigger project thinking ahead and designing your classes to
+provide only what they need to provide in a convenient way makes a
+very big difference!
+
+6)  Always use appropriate types for variables. Speedometer::speed
+should be an int, not a double or even a float. 
+
+In PA3 you're working with the PA2 assignment spec. PA2 does not
+ask for decimal places in status output, so you shouldn't use a
+floating point number to represent Helicopter speed. And you
+definitely don't need the larger values available with the float 
+or double type to represent a Helicopter's max speed of about 250mph.
+
+In general, avoid floating point types unless you actually need
+decimal places. Floating point math is much slower than integer math!
